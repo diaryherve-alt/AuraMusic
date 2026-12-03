@@ -25,6 +25,11 @@ jobs:
       - name: Create local.properties
         run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
+      - name: Create debug keystore
+        run: |
+          mkdir -p /home/runner/.config/.android
+          keytool -genkey -v -keystore /home/runner/.config/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Build debug APK (arm64)
         run: ./gradlew assembleFossMobileArm64Debug --no-daemon --no-configuration-cache --stacktrace
 
@@ -39,4 +44,4 @@ jobs:
         with:
           name: app-debug-apk
           path: out/*.apk
-          if-no-files-found: error￼Enter
+          if-no-files-found: error
